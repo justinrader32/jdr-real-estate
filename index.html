@@ -433,7 +433,16 @@
         .hs-field textarea { min-height:100px; resize:vertical; }
         .hs-field input::placeholder, .hs-field textarea::placeholder { color:#888888; }
         .hs-field input:focus, .hs-field textarea:focus { outline:none; border-color:var(--gold); }
-        section.process { display: none; }    </style>
+        section.process { display: none; }      .jdr-form { padding: 28px; color: #1b2433; display: grid; gap: 14px; }
+    .jdr-form label { display: grid; gap: 6px; font-size: 0.9rem; font-weight: 500; }
+    .jdr-form input[type=text], .jdr-form input[type=tel], .jdr-form input[type=email], .jdr-form textarea { width: 100%; padding: 10px 12px; border: 1px solid #c9d3e0; border-radius: 6px; font: inherit; font-weight: 400; }
+    .jdr-form .jdr-row { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; }
+    .jdr-form .jdr-consent { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; font-size: 0.85rem; line-height: 1.45; }
+    .jdr-form .jdr-consent input { margin-top: 3px; flex: none; }
+    .jdr-form .jdr-consent a { color: #2a6fb8; }
+    .jdr-form .jdr-note { font-size: 0.8rem; color: #5b6b80; }
+    .jdr-form button { border: 0; cursor: pointer; justify-self: start; }
+  </style>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='12' fill='%230d1b2e'/><text y='.9em' font-size='80' x='50%' dominant-baseline='top' text-anchor='middle' font-family='Arial,sans-serif' font-weight='bold' fill='%234a90d9'>J</text></svg>" />
 </head>
 <body>
@@ -584,7 +593,22 @@
           <p style="margin-top:24px;color:var(--text-muted);font-size:0.9rem;">Prefer email? Reach me directly at <a href="mailto:justin@jdrrealestate.com" style="color:var(--gold)">justin@jdrrealestate.com</a></p>
         </div>
         <div class="form-fields" id="hubspot-form" style="background:#ffffff;border:1px solid var(--border);border-radius:8px;overflow:hidden;">
-          <iframe class="airtable-embed" src="https://storage-crm.onrender.com/intake" title="Tell Me About Your Facility" loading="lazy" frameborder="0" width="100%" height="1200"></iframe>
+          <form class="jdr-form" action="https://storage-crm.onrender.com/intake" method="post">
+            <label>Your name<input type="text" name="name" autocomplete="name" required></label>
+            <label>Phone<input type="tel" name="phone" autocomplete="tel" placeholder="(555) 555-5555"></label>
+            <label>Email<input type="email" name="email" autocomplete="email"></label>
+            <label>Facility name<input type="text" name="facility" placeholder="e.g. Main Street Storage"></label>
+            <label>Facility street address<input type="text" name="address"></label>
+            <div class="jdr-row">
+              <label>City<input type="text" name="city"></label>
+              <label>State<input type="text" name="state" maxlength="2"></label>
+            </div>
+            <label>Anything I should know? (optional)<textarea name="message" rows="4" placeholder="Number of units, occupancy, why you're thinking about selling"></textarea></label>
+            <div style="position:absolute;left:-9999px" aria-hidden="true"><label>Website<input type="text" name="website_url" tabindex="-1" autocomplete="off"></label></div>
+            <label class="jdr-consent"><input type="checkbox" name="text_consent" value="1"> <span>By checking this box, you agree to receive SMS messages from JDR Real Estate regarding your property inquiry. Msg frequency varies. Msg & data rates may apply. Reply STOP to opt out, HELP for help. See our <a href="https://jdrrealestate.com/privacy.html">Privacy Policy</a> and <a href="https://jdrrealestate.com/text-terms.html">SMS Terms</a>.</span></label>
+            <p class="jdr-note">Texting consent is optional and not required to submit. Please include a phone number or an email.</p>
+            <button type="submit" class="btn-primary">Send</button>
+          </form>
         </div>
       </div>
   </section>
